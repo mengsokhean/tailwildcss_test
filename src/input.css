@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Jost&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-green-950 text-white font-jost;
+}
+.nav-link {
+  @apply font-bold text-xl duration-300;
+}
+.nav-link:hover {
+  @apply text-yellow-500;
+}
+section {
+  @apply bg-green-950 text-white font-jost tracking-wider;
+}
+h1{
+  
+}

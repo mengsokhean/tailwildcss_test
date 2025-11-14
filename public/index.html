@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- link tailwindcss  -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <!-- link swiper  -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "green-950": "#052e16",
+            },
+            fontFamily: {
+              jost: ["Jost", "sans-serif"],
+              lobster: ["Lobster", "cursive"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- style css  -->
+    <style>
+      @keyframes float-rotate {
+        0% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(10deg);
+        }
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+      }
+
+      .animate-float-rotate {
+        animation: float-rotate 4s ease-in-out infinite;
+      }
+    </style>
+
+    <!-- font jost -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Remix Icon -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <title>Heng Plants</title>
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="output.css" />
+  </head>
+
+  <body class="bg-green-950 text-white font-jost tracking-wider">
+    <!-- ==========> Hander  <=========== -->
+    <header id="header" class="fixed top-0 left-0 z-50 w-full">
+      <nav
+        class="container mx-auto flex justify-between items-center h-16 sm:h-20 px-4"
+      >
+        <!-- Logo -->
+        <div class="font-lobster text-white sm:text-2xl">HengVy&Plants</div>
+
+        <!-- Mobile Nav Menu -->
+        <div
+          id="nav-menu"
+          class="fixed top-0 left-[-100%] w-full min-h-[80vh] bg-green-950/90 backdrop-blur-sm flex flex-col items-center justify-center gap-10 transition-all duration-300 overflow-hidden lg:static lg:min-h-fit lg:bg-transparent lg:w-auto"
+        >
+          <!-- Menu Items -->
+          <ul class="flex flex-col items-center gap-8 lg:flex-row">
+            <li>
+              <a
+                href="#"
+                class="text-xl text-white hover:text-yellow-500 font-bold duration-300 nav-link"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-xl text-white hover:text-yellow-500 font-bold duration-300 nav-link"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-xl text-white hover:text-yellow-500 font-bold duration-300 nav-link"
+                >Popular</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-xl text-white hover:text-yellow-500 font-bold duration-300 nav-link"
+                >Review</a
+              >
+            </li>
+          </ul>
+
+          <!-- Leaves Images -->
+          <img
+            src="../img/leaf-img.png"
+            alt="Leaf"
+            class="absolute bottom-0 right-0 w-28 opacity-90 lg:hidden"
+          />
+          <img
+            src="../img/leaf-2.png"
+            alt="Leaf2"
+            class="absolute top-0 left-0 w-28 opacity-80 lg:hidden"
+          />
+        </div>
+
+        <!-- Burger Icon -->
+        <div class="text-xl sm:text-3xl cursor-pointer z-50">
+          <i id="hamburgur" class="ri-menu-4-fill text-white lg:hidden"></i>
+        </div>
+      </nav>
+    </header>
+
+    <!--  main section  -->
+
+    <section id="home" class="py-20 md:py-28">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col items-center gap-5 lg:flex-row">
+          <!-- content -->
+          <div class="w-full space-y-5 text-center lg:w-1/2">
+            <h1 class="text-white text-3xl md:text-4xl xl:text-5xl font-bold">
+              <span class="text-yellow-500">Plain</span> make a <br />
+              positive <span class="text-yellow-500">Impack</span> on <br />
+              Your enviroment
+            </h1>
+            <p class="text-slate-300 font-lobster">
+              A plant website provides helpful information on growing and caring
+              for various plants. It includes tips for beginners, guides on
+              watering and sunlight needs, and suggestions for indoor and
+              outdoor gardening. Users can also shop for seeds, pots, and tools,
+              making it a one-stop destination for plant lovers.
+            </p>
+            <div
+              class="flex justify-center flex-col sm:flex-row gap-4 md:gap-4 lg:pt-5 xl:pt-10"
+            >
+              <button
+                type="button"
+                class="bg-green-500 text-white px-6 py-2 rounded-full shadow-md hover:bg-green-600 hover:scale-105 hover:ring-4 hover:ring-green-300 transition-all duration-300 ease-in-out flex items-center gap-2"
+              >
+                <span>Shop Now</span>
+                <i class="ri-leaf-line"></i>
+              </button>
+
+              <button
+                class="bg-yellow-500 text-white px-6 py-2 rounded-full shadow-md hover:bg-yellow-600 hover:scale-105 hover:ring-4 hover:ring-yellow-300 transition-all duration-300 ease-in-out flex items-center gap-2"
+              >
+                <span>Know More</span>
+                <i class="ri-leaf-line"></i>
+              </button>
+            </div>
+
+            <p class="text-slate-400 text-xs font-lobster">
+              You will get 30-days free trial.
+            </p>
+
+            <div class="flex justify-center gap-5 text-white text-2xl lg:pt-10">
+              <i
+                class="ri-facebook-fill hover:text-blue-500 hover:scale-110 hover:ring-2 hover:ring-blue-300 rounded-full p-2 transition-all duration-300 ease-in-out cursor-pointer"
+              ></i>
+              <i
+                class="ri-twitter-x-line hover:text-sky-400 hover:scale-110 hover:ring-2 hover:ring-sky-300 rounded-full p-2 transition-all duration-300 ease-in-out cursor-pointer"
+              ></i>
+              <i
+                class="ri-instagram-line hover:text-pink-400 hover:scale-110 hover:ring-2 hover:ring-pink-300 rounded-full p-2 transition-all duration-300 ease-in-out cursor-pointer"
+              ></i>
+              <i
+                class="ri-linkedin-fill hover:text-blue-400 hover:scale-110 hover:ring-2 hover:ring-blue-300 rounded-full p-2 transition-all duration-300 ease-in-out cursor-pointer"
+              ></i>
+            </div>
+          </div>
+
+          <!-- img home -->
+          <div class="relative w-full lg:w-1/2">
+            <img class="bg-transparent" src="../img/leaf-home-img.png" alt="" />
+            <!-- leaf -->
+            <!-- leaf -->
+            <div
+              class="absolute top-0 left-0 text-white opacity-30 animate-float-rotate"
+            >
+              <i class="ri-leaf-line text-6xl text-yellow-500"></i>
+            </div>
+
+            <!-- flower -->
+            <div
+              class="absolute bottom-0 left-0 opacity-30 animate-float-rotate"
+            >
+              <i class="ri-flower-line text-6xl text-pink-400"></i>
+            </div>
+
+            <!-- plant -->
+            <div
+              class="absolute bottom-0 right-0 text-white opacity-30 lg:block animate-float-rotate"
+            >
+              <i class="ri-plant-line text-6xl text-green-400"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========> Servies <======== -->
+
+    <div class="bg-white text-green-900 py-20">
+      <div
+        class="container mx-auto w-[80%] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+      >
+        <!-- card go here  -->
+        <div
+          class="border border-green-900 p-5 rounded-md cursor-pointer hover:shadow-xl hover:translate-y-1 duration-300"
+        >
+          <div class="flex items-center gap-5">
+            <i class="ri-truck-line text-3xl md:text-4xl lg:text-5xl"></i>
+            <p class="md:text-lg font-bold">
+              Fast <br />
+              Delivery
+            </p>
+          </div>
+          <p class="font-sans pt-2">
+            Through rain or shine, you deliver <br />joy with every mile and a
+            heartfelt smile
+          </p>
+        </div>
+
+        <!-- card repeat -->
+        <div
+          class="border border-green-900 p-5 rounded-md cursor-pointer hover:shadow-xl hover:translate-y-1 duration-300"
+        >
+          <div class="flex items-center gap-5">
+            <i
+              class="ri-customer-service-line text-3xl md:text-4xl lg:text-5xl"
+            ></i>
+            <p class="md:text-lg font-bold">
+              Great Customer <br />
+              Service
+            </p>
+          </div>
+          <p class="font-sans pt-2">
+            Great Customer <br />
+            Service begins with care, ends with trust, and thrives through every
+            interaction.
+          </p>
+        </div>
+
+        <div
+          class="border border-green-900 p-5 rounded-md cursor-pointer hover:shadow-xl hover:translate-y-1 duration-300"
+        >
+          <div class="flex items-center gap-5">
+            <i class="ri-plant-line text-3xl md:text-4xl lg:text-5xl"></i>
+            <p class="md:text-lg font-bold">
+              Original <br />
+              Plants
+            </p>
+          </div>
+          <p class="font-sans pt-2">
+            Original <br />
+            Plants breathe life into space, inspire wellness, and grow beauty
+            with every green leaf.
+          </p>
+        </div>
+
+        <div
+          class="border border-green-900 p-5 rounded-md cursor-pointer hover:shadow-xl hover:translate-y-1 duration-300"
+        >
+          <div class="flex items-center gap-5">
+            <i
+              class="ri-money-dollar-circle-linetext-3xl md:text-4xl lg:text-5xl"
+            ></i>
+            <p class="md:text-lg font-bold">
+              Affordable <br />
+              Price
+            </p>
+          </div>
+          <p class="font-sans pt-2">
+            Affordable <br />
+            Price should never mean low quality — just smart choices made for
+            everyday living.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========>    About US   <=========     -->
+
+    <section id="about" class="relative overflow-hidden">
+      <!-- Title Section -->
+      <div
+        class="container flex flex-col items-center text-center mb-10 gap-3 md:mb-20"
+      >
+        <h2
+          class="mt-10 text-2xl md:text-3xl lg:text-4xl font-lobster text-yellow-500"
+        >
+          About Us
+        </h2>
+        <p class="max-w-2xl lg:text-center">Follow instruction for more</p>
+      </div>
+
+      <!-- Content Section -->
+      <div class="container space-y-10 xl:space-y-0">
+        <!-- Item -->
+        <div class="flex flex-col lg:flex-row items-center gap-5">
+          <!-- Image -->
+          <div class="w-full lg:w-1/2">
+            <img
+              src="../img/about-img.png"
+              alt="Vase Flower"
+              class="w-full sm:w-2/3 lg:w-full xl:w-2/3 mx-auto"
+            />
+          </div>
+
+          <!-- Text Content -->
+          <div class="w-full lg:w-1/2">
+            <div class="space-y-5 ml-20">
+              <h3 class="text-xl md:text-2xl lg:text-3xl font-bold">
+                Come with us<br />
+                <span class="text-yellow-500">grow up</span> your plant
+              </h3>
+              <p class="text-gray-300 leading-relaxed flex flex-coler">
+                consectetur adipisicing elit. A vase flower adds beauty and
+                freshness to any room. With colorful petals and a pleasing
+                scent, it brings a touch of nature indoors. Perfect for
+                decoration or gifts, vase flowers create a warm, welcoming
+                atmosphere. Popular choices include roses, lilies, and tulips
+                arranged neatly in glass or
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- item 2 -->
+        <div class="flex flex-col lg:flex-row-reverse items-center gap-5">
+          <!-- Image -->
+          <div class="w-full lg:w-1/2">
+            <img
+              src="../img/about-img.png"
+              alt="Vase Flower"
+              class="w-full sm:w-2/3 lg:w-full xl:w-2/3 mx-auto"
+            />
+          </div>
+
+          <!-- Text Content -->
+          <div class="w-full lg:w-1/2">
+            <div class="space-y-5 ml-20">
+              <h3 class="text-xl md:text-2xl lg:text-3xl font-bold">
+                Come with us <br />
+                <span class="text-yellow-500">grow up</span>
+                your plant
+              </h3>
+              <p class="text-gray-300 leading-relaxed flex flex-col">
+                A vase flower adds beauty and freshness to any room. With
+                colorful petals and a pleasing scent, it brings a touch of
+                nature indoors. Perfect for decoration or gifts, vase flowers
+                create a warm, welcoming atmosphere. Popular choices include
+                roses, lilies, and tulips arranged neatly in glass or
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========> Popular <========= -->
+
+    <section id="popular" class="mt-[90px] bg-green-900">
+      <div class="flex flex-col gap-3 items-center text-center mb-36 md:m-28">
+        <h2 class="text-yellow-500 font-lobster text-3xl mt-">
+          Your Choice Plant
+        </h2>
+        <p class="`max-w-2xl font-sans text-xl">Follow For More information</p>
+      </div>
+      <div
+        class="w-full max-w-6xl mx-auto p-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+      >
+        <!-- card 1 -->
+        <div
+          class="bg-green-950 p-10 pt-32 rounded-md relative text-white hover:scale-105 transition-transform duration-300"
+        >
+          <img
+            src="../img/popularr-img.png"
+            alt=""
+            class="absolute top-[-80px] left-1/2 -translate-x-1/2 w-40 h-40 object-contain"
+          />
+          <p class="text-green-300 text-sm mt-4">Nephrolepis exaltata</p>
+          <h2 class="text-xl font-bold">Boston Fern</h2>
+          <div class="flex text-yellow-400 text-lg my-2">
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-half-fill"></i>
+            <i class="ri-star-line"></i>
+            <i class="ri-star-line"></i>
+          </div>
+          <div class="flex justify-between items-center mt-4">
+            <p class="text-lg font-semibold">$4.99</p>
+            <button class="bg-yellow-400 text-black p-2 rounded-full">
+              <i class="ri-shopping-cart-fill text-xl"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- card 2 -->
+        <div
+          class="bg-green-950 p-10 pt-32 rounded-md relative text-white hover:scale-105 transition-transform duration-300"
+        >
+          <img
+            src="../img/popularr-img.png"
+            alt=""
+            class="absolute top-[-80px] left-1/2 -translate-x-1/2 w-40 h-40 object-contain"
+          />
+          <p class="text-green-300 text-sm mt-4">Nephrolepis exaltata</p>
+          <h2 class="text-xl font-bold">Boston Fern</h2>
+          <div class="flex text-yellow-400 text-lg my-2">
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-half-fill"></i>
+            <i class="ri-star-line"></i>
+            <i class="ri-star-line"></i>
+          </div>
+          <div class="flex justify-between items-center mt-4">
+            <p class="text-lg font-semibold">$4.99</p>
+            <button class="bg-yellow-400 text-black p-2 rounded-full">
+              <i class="ri-shopping-cart-fill text-xl"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- card 3 -->
+        <div
+          class="bg-green-950 p-10 pt-32 rounded-md relative text-white hover:scale-105 transition-transform duration-300"
+        >
+          <img
+            src="../img/popularr-img.png"
+            alt=""
+            class="absolute top-[-80px] left-1/2 -translate-x-1/2 w-40 h-40 object-contain"
+          />
+          <p class="text-green-300 text-sm mt-4">Nephrolepis exaltata</p>
+          <h2 class="text-xl font-bold">Boston Fern</h2>
+          <div class="flex text-yellow-400 text-lg my-2">
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-half-fill"></i>
+            <i class="ri-star-line"></i>
+            <i class="ri-star-line"></i>
+          </div>
+          <div class="flex justify-between items-center mt-4">
+            <p class="text-lg font-semibold">$4.99</p>
+            <button class="bg-yellow-400 text-black p-2 rounded-full">
+              <i class="ri-shopping-cart-fill text-xl"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- card 4 -->
+        <div
+          class="bg-green-950 p-10 pt-32 rounded-md relative text-white hover:scale-105 transition-transform duration-300"
+        >
+          <img
+            src="../img/popularr-img.png"
+            alt=""
+            class="absolute top-[-80px] left-1/2 -translate-x-1/2 w-40 h-40 object-contain"
+          />
+          <p class="text-green-300 text-sm mt-4">Nephrolepis exaltata</p>
+          <h2 class="text-xl font-bold">Boston Fern</h2>
+          <div class="flex text-yellow-400 text-lg my-2">
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-half-fill"></i>
+            <i class="ri-star-line"></i>
+            <i class="ri-star-line"></i>
+          </div>
+          <div class="flex justify-between items-center mt-4">
+            <p class="text-lg font-semibold">$4.99</p>
+            <button class="bg-yellow-400 text-black p-2 rounded-full">
+              <i class="ri-shopping-cart-fill text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======> Customer Review <=========== -->
+    <section
+      id="
+   Customer-reveiw
+   "
+    >
+      <div class="swiper mySwiper w-full max-w-6xl mx-auto p-10">
+        <div class="flex flex-col gap-3 items-center text-center mb-36 md:m-28">
+          <h2 class="text-yellow-500 font-lobster text-3xl mt-">
+            Customer Review
+          </h2>
+          <p class="`max-w-2xl font-sans text-xl">
+            <span class="text-yellow-500">====> </span>This is all My Feedback
+            <span class="text-yellow-500"><====</span>
+          </p>
+        </div>
+
+        <div class="swiper-wrapper">
+          <!-- 🧑‍💬 Review Card 1 -->
+          <div
+            class="swiper-slide bg-green-950 p-10 pt-32 border border-yellow-500 rounded-md relative text-white hover:scale-105 transition-transform duration-300 sm:max-w-sm"
+          >
+            <img
+              src="../img/popularr-img.png"
+              alt=""
+              class="absolute top-[-80px] left-1/2 -translate-x-1/2 w-40 h-40 object-contain"
+            />
+            <p class="text-green-300 text-sm mt-4">
+              🌿 “This plant changed my life!”
+            </p>
+            <h2 class="text-xl font-bold">— Jane Doe</h2>
+            <div class="flex text-yellow-400 text-lg my-2">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-line"></i>
+            </div>
+          </div>
+
+          <!-- 🧑‍💬 Review Card 2 -->
+          <div
+            class="swiper-slide bg-green-950 p-10 pt-32 rounded-md relative border border-yellow-500 text-white hover:scale-105 transition-transform duration-300 sm:max-w-sm"
+          >
+            <img
+              src="../img/popularr-img.png"
+              alt=""
+              class="absolute top-[-80px] left-1/2 -translate-x-1/2 w-40 h-40 object-contain"
+            />
+            <p class="text-green-300 text-sm mt-4">
+              🌱 “I love how easy it is to care for.”
+            </p>
+            <h2 class="text-xl font-bold">— John Smith</h2>
+            <div class="flex text-yellow-400 text-lg my-2">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-half-fill"></i>
+              <i class="ri-star-line"></i>
+            </div>
+          </div>
+
+          <!-- 🧑‍💬 Review Card 3 -->
+          <div
+            class="swiper-slide bg-green-950 p-10 pt-32 rounded-md relative border border-yellow-500 text-white hover:scale-105 transition-transform duration-300 sm:max-w-sm"
+          >
+            <img
+              src="../img/popularr-img.png"
+              alt=""
+              class="absolute top-[-80px] left-1/2 -translate-x-1/2 w-40 h-40 object-contain"
+            />
+            <p class="text-green-300 text-sm mt-4">
+              🌱 “Look So good In Windowsils”
+            </p>
+            <h2 class="text-xl font-bold">— Emily Hanaa</h2>
+            <div class="flex text-yellow-400 text-lg my-2">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-half-fill"></i>
+              <i class="ri-star-line"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swiper Navigation -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination sm:w[80%] mx-auto mb-10"></div>
+      </div>
+    </section>
+
+    <!-- ==========> Footer web <========= -->
+
+    <footer
+      id="id"
+      class="bg-yellow-100 text-green-950 pt-40 mt-[10%] pb-10 md:pt-52 relative sm:mb-10 sm:mt[10%]"
+    >
+      <!-- Newsletter -->
+      <div
+        class="flex justify-center items-center absolute top-0 left-0 right-0"
+      >
+        <div
+          class="bg-green-900 px-10 pb-10 pt-5 space-y-5 rounded-md w-full max-w-2xl translate-y-[-50%] text-white"
+        >
+          <h2 class="text-center sm:mt[10%]">
+            <span class="text-yellow-500">Subscribe</span> to our newsletter
+          </h2>
+          <div class="flex flex-col lg:flex-row gap-2">
+            <input
+              type="email"
+              placeholder="Input your email"
+              class="w-full lg:flex-1 px-5 py-3 rounded-md text-green-950 outline-none"
+            />
+            <button
+              class="w-full lg:w-auto flex items-center gap-1 bg-green-950 px-5 py-3 justify-center rounded-md hover:opacity-80 duration-300"
+            >
+              <span>Subscribe</span>
+              <i class="ri-send-plane-2-fill"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Media Icons -->
+      <div class="flex justify-center items-center mt-36 mb-10">
+        <div class="border-b border-green-500 w-full max-w-3xl relative">
+          <div class="absolute -top-5 left-1/2 transform -translate-x-1/2">
+            <div class="bg-yellow-100 px-4 py-2 flex space-x-3 rounded-md">
+              <i
+                class="ri-facebook-fill hover:text-yellow-500 duration-300 cursor-pointer border border-green-500 p-2 rounded-md"
+              ></i>
+              <i
+                class="ri-twitter-x-line hover:text-yellow-500 duration-300 cursor-pointer border border-green-500 p-2 rounded-md"
+              ></i>
+              <i
+                class="ri-instagram-line hover:text-yellow-500 duration-300 cursor-pointer border border-green-500 p-2 rounded-md"
+              ></i>
+              <i
+                class="ri-linkedin-fill hover:text-yellow-500 duration-300 cursor-pointer border border-green-500 p-2 rounded-md"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Swiper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- =========> main js <======== -->
+  </body>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "green-950": "#052e16", // You can put any HEX or RGB value here
+          },
+          fontFamily: {
+            jost: ["Jost", "sans-serif"],
+          },
+          fontFamily: {
+            lobster: ["Lobster", "cursive"],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.co"></script>
+  <script src="../tailwind.config.js"></script>
+  <!-- Swiper JS Init  -->
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      slidesPerView: 1,
+      spaceBetween: 30,
+      loop: true,
+      grabCursor: true,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      breakpoints: {
+        640: { slidesPerView: 1 },
+        768: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 },
+      },
+    });
+  </script>
+</html>
